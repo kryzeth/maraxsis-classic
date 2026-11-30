@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.33.21
+Date: November 30, 2026
+  Bugfixes:
+    - Restored asteroids to the orbit of Maraxsis, as they were unintentionally removed immediately before Classic was forked.
+      Already submitted a PR for Modern to eventually integrate similar changes.
+  Changes:
+    - Updated asteroid spawn definitions in the orbit of Maraxsis, from the original Gleba/Medium ratios, to a more appropriate mix of Nauvis metallic/carbonic ratios applied to the Aquilo/Large set of asteroids.
+    - Connections from Vulcanus and Gleba to Maraxsis have similarly been modified to use the modified metallic/carbonic ratios (instead of the ice-heavy Aquilo ratios).
+  Graphics:
+    - [Backport v1.34.38] Added on-approach graphics for when you are sitting in a spaceship above Maraxsis.
+---------------------------------------------------------------------------------------------------
 Version: 1.33.20
 Date: November 23, 2026
   Compatibility:
