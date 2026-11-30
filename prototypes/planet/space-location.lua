@@ -4,32 +4,35 @@ require "trench-noise-expressions"
 local asteroid_util = require "__space-age__.prototypes.planet.asteroid-spawn-definitions"
 local planet_map_gen = require "map-gen"
 
+local surface_properties = {
+    ["day-night-cycle"] = 5 * minute,
+    ["magnetic-field"] = 25,
+    ["solar-power"] = 75,
+    ["robot-energy-usage"] = 5,
+    pressure = 200000,
+    gravity = 20,
+}
+
 PlanetsLib:extend {
     type = "planet",
     name = "maraxsis",
     starting_area = 1,
-    surface_properties = {
-        ["day-night-cycle"] = 5 * minute,
-        ["magnetic-field"] = 25,
-        ["solar-power"] = 75,
-        ["robot-energy-usage"] = 5,
-        pressure = 200000,
-        gravity = 20,
+    surface_properties = table.deepcopy(surface_properties),
+    is_satellite = false,
+    orbit = {
+        distance = 17.5,
+        orientation = 0.515,
+        parent = { type = "space-location", name = "star" }
     },
     starmap_icon = "__maraxsis-classic__/graphics/planets/maraxsis-starmap-icon.png",
     starmap_icon_size = 512,
     icon = "__maraxsis-classic__/graphics/planets/maraxsis.png",
     icon_size = 256,
-    subgroup = "planets",
-    order = "e-z[maraxsis]",
     solar_power_in_space = 150,
     map_gen_settings = planet_map_gen.maraxsis(),
-    is_satellite = false,
-    orbit = {
-        distance = 17.5,
-        orientation = 0.515,
-        parent = {type = "space-location", name = "star"}
-    },
+    draw_orbit = true,
+    subgroup = "planets",
+    order = "e-z[maraxsis]",
     persistent_ambient_sounds = {},
     flying_robot_energy_usage_multiplier = 1.5, -- todo: this doesnt work
     platform_surface_render_parameters = {
@@ -97,18 +100,13 @@ PlanetsLib:extend {
     }
 }
 
+surface_properties["pressure"] = 800000
+surface_properties["solar-power"] = 0
 
 data:extend { maraxsis.merge(data.raw.planet.gleba, {
     name = "maraxsis-trench",
     starting_area = 1,
-    surface_properties = {
-        ["day-night-cycle"] = 5 * minute,
-        ["magnetic-field"] = 25,
-        ["solar-power"] = 0,
-        ["robot-energy-usage"] = 5,
-        pressure = 800000,
-        gravity = 20,
-    },
+    surface_properties = table.deepcopy(surface_properties),
     hidden = true,
     hidden_in_factoriopedia = false,
     icon = "__maraxsis-classic__/graphics/technology/maraxsis-trench.png",
